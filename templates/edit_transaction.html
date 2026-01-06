@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>Edit Transaction</h2>
+
+        <!-- WHAT: Same form as add, but with values pre-filled -->
+        <!-- WHY: Show user current data so they know what to change -->
+        <form method="post">
+            <div class="mb-3">
+                <label for="date" class="form-label">Date</label>
+                <!-- WHAT: value="{{ ... }}" pre-fills the field -->
+                <!-- WHY: Show current date so user doesn't have to re-enter if not changing -->
+                <input type="date" class="form-control" id="date" name="date"
+                       value="{{ transaction.date.strftime('%Y-%m-%d') }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="amount" class="form-label">Amount ($)</label>
+                <input type="number" class="form-control" id="amount" name="amount"
+                       step="0.01" min="0.01" value="{{ transaction.amount }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="type" class="form-label">Type</label>
+                <select class="form-select" id="type" name="type" required>
+                    <!-- WHAT: selected if current type matches -->
+                    <!-- WHY: Show which option is currently selected -->
+                    <option value="income" {% if transaction.type == 'income' %}selected{% endif %}>Income</option>
+                    <option value="expense" {% if transaction.type == 'expense' %}selected{% endif %}>Expense</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-select" id="category" name="category" required>
+                    <option value="Food" {% if transaction.category == 'Food' %}selected{% endif %}>Food</option>
+                    <option value="Rent" {% if transaction.category == 'Rent' %}selected{% endif %}>Rent</option>
+                    <option value="Transport" {% if transaction.category == 'Transport' %}selected{% endif %}>Transport</option>
+                    <option value="Entertainment" {% if transaction.category == 'Entertainment' %}selected{% endif %}>Entertainment</option>
+                    <option value="Utilities" {% if transaction.category == 'Utilities' %}selected{% endif %}>Utilities</option>
+                    <option value="Salary" {% if transaction.category == 'Salary' %}selected{% endif %}>Salary</option>
+                    <option value="Other" {% if transaction.category == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                    </div>
+            <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3">{{ transaction.description }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Transaction</button>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+    </form>
+</div> {% endblock %}
